@@ -1,0 +1,114 @@
+{
+  "components": [
+    {
+      "id": "comp_1",
+      "type": "ac_source",
+      "x": 100,
+      "y": 200,
+      "rotation": 0,
+      "label": "V1",
+      "value": "5 1k",
+      "pins": [
+        { "id": "p_1_0", "name": "+", "x": 0, "y": -30, "wireId": "wire_1" },
+        { "id": "p_1_1", "name": "-", "x": 0, "y": 30, "wireId": "wire_3" }
+      ],
+      "def": {
+        "type": "ac_source",
+        "name": "AC Voltage",
+        "prefix": "V",
+        "defaultValue": "5 1k",
+        "pins": [{ "name": "+", "x": 0, "y": -30 }, { "name": "-", "x": 0, "y": 30 }],
+        "symbol": "ac_source"
+      }
+    },
+    {
+      "id": "comp_2",
+      "type": "resistor",
+      "x": 220,
+      "y": 170,
+      "rotation": 0,
+      "label": "R1",
+      "value": "1k",
+      "pins": [
+        { "id": "p_2_0", "name": "1", "x": -30, "y": 0, "wireId": "wire_1" },
+        { "id": "p_2_1", "name": "2", "x": 30, "y": 0, "wireId": "wire_2" }
+      ],
+      "def": {
+        "type": "resistor",
+        "name": "Resistor",
+        "prefix": "R",
+        "defaultValue": "1k",
+        "pins": [{ "name": "1", "x": -30, "y": 0 }, { "name": "2", "x": 30, "y": 0 }],
+        "symbol": "resistor"
+      }
+    },
+    {
+      "id": "comp_3",
+      "type": "capacitor",
+      "x": 340,
+      "y": 200,
+      "rotation": 90,
+      "label": "C1",
+      "value": "1u",
+      "pins": [
+        { "id": "p_3_0", "name": "1", "x": -20, "y": 0, "wireId": "wire_2" },
+        { "id": "p_3_1", "name": "2", "x": 20, "y": 0, "wireId": "wire_3" }
+      ],
+      "def": {
+        "type": "capacitor",
+        "name": "Capacitor",
+        "prefix": "C",
+        "defaultValue": "1u",
+        "pins": [{ "name": "1", "x": -20, "y": 0 }, { "name": "2", "x": 20, "y": 0 }],
+        "symbol": "capacitor"
+      }
+    },
+    {
+      "id": "comp_4",
+      "type": "ground",
+      "x": 100,
+      "y": 280,
+      "rotation": 0,
+      "label": "GND1",
+      "value": "0",
+      "pins": [
+        { "id": "p_4_0", "name": "1", "x": 0, "y": -15, "wireId": "wire_3" }
+      ],
+      "def": {
+        "type": "ground",
+        "name": "Ground",
+        "prefix": "GND",
+        "defaultValue": "0",
+        "pins": [{ "name": "1", "x": 0, "y": -15 }],
+        "symbol": "ground"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire_1",
+      "points": [
+        { "x": 100, "y": 170 },
+        { "x": 190, "y": 170 }
+      ],
+      "netId": null
+    },
+    {
+      "id": "wire_2",
+      "points": [
+        { "x": 250, "y": 170 },
+        { "x": 340, "y": 170 }
+      ],
+      "netId": null
+    },
+    {
+      "id": "wire_3",
+      "points": [
+        { "x": 100, "y": 230 },
+        { "x": 100, "y": 265 }
+      ],
+      "netId": null
+    }
+  ],
+  "probes": []
+}

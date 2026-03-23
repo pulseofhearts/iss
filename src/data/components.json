@@ -1,0 +1,386 @@
+{
+  "categories": [
+    {
+      "name": "Passive",
+      "icon": "Ω",
+      "components": [
+        {
+          "type": "resistor",
+          "name": "Resistor",
+          "prefix": "R",
+          "defaultValue": "1k",
+          "spiceTemplate": "R{id} {n1} {n2} {value}",
+          "pins": [
+            { "name": "1", "x": -30, "y": 0 },
+            { "name": "2", "x": 30, "y": 0 }
+          ],
+          "symbol": "resistor"
+        },
+        {
+          "type": "capacitor",
+          "name": "Capacitor",
+          "prefix": "C",
+          "defaultValue": "100n",
+          "spiceTemplate": "C{id} {n1} {n2} {value}",
+          "pins": [
+            { "name": "1", "x": -20, "y": 0 },
+            { "name": "2", "x": 20, "y": 0 }
+          ],
+          "symbol": "capacitor"
+        },
+        {
+          "type": "inductor",
+          "name": "Inductor",
+          "prefix": "L",
+          "defaultValue": "1m",
+          "spiceTemplate": "L{id} {n1} {n2} {value}",
+          "pins": [
+            { "name": "1", "x": -30, "y": 0 },
+            { "name": "2", "x": 30, "y": 0 }
+          ],
+          "symbol": "inductor"
+        }
+      ]
+    },
+    {
+      "name": "Sources",
+      "icon": "⚡",
+      "components": [
+        {
+          "type": "dc_source",
+          "name": "DC Voltage",
+          "prefix": "V",
+          "defaultValue": "5",
+          "spiceTemplate": "V{id} {n1} {n2} DC {value}",
+          "pins": [
+            { "name": "+", "x": 0, "y": -30 },
+            { "name": "-", "x": 0, "y": 30 }
+          ],
+          "symbol": "dc_source"
+        },
+        {
+          "type": "ac_source",
+          "name": "AC Voltage",
+          "prefix": "V",
+          "defaultValue": "5 1k",
+          "spiceTemplate": "V{id} {n1} {n2} SIN(0 {amp} {freq})",
+          "pins": [
+            { "name": "+", "x": 0, "y": -30 },
+            { "name": "-", "x": 0, "y": 30 }
+          ],
+          "symbol": "ac_source"
+        },
+        {
+          "type": "pulse_source",
+          "name": "Pulse Source",
+          "prefix": "V",
+          "defaultValue": "0 5 1m",
+          "spiceTemplate": "V{id} {n1} {n2} PULSE({v1} {v2} 0 1n 1n {pw} {period})",
+          "pins": [
+            { "name": "+", "x": 0, "y": -30 },
+            { "name": "-", "x": 0, "y": 30 }
+          ],
+          "symbol": "pulse_source"
+        },
+        {
+          "type": "ground",
+          "name": "Ground",
+          "prefix": "GND",
+          "defaultValue": "0",
+          "spiceTemplate": "",
+          "pins": [
+            { "name": "1", "x": 0, "y": -15 }
+          ],
+          "symbol": "ground"
+        }
+      ]
+    },
+    {
+      "name": "Diodes",
+      "icon": "▷|",
+      "components": [
+        {
+          "type": "diode",
+          "name": "Diode",
+          "prefix": "D",
+          "defaultValue": "1N4148",
+          "spiceTemplate": "D{id} {n1} {n2} {model}",
+          "model": ".model 1N4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n)",
+          "pins": [
+            { "name": "anode", "x": -20, "y": 0 },
+            { "name": "cathode", "x": 20, "y": 0 }
+          ],
+          "symbol": "diode"
+        },
+        {
+          "type": "zener",
+          "name": "Zener Diode",
+          "prefix": "D",
+          "defaultValue": "5V1",
+          "spiceTemplate": "D{id} {n1} {n2} {model}",
+          "model": ".model 5V1 D(Is=10f N=1.5 BV=5.1 IBV=1m)",
+          "pins": [
+            { "name": "anode", "x": -20, "y": 0 },
+            { "name": "cathode", "x": 20, "y": 0 }
+          ],
+          "symbol": "zener"
+        },
+        {
+          "type": "led",
+          "name": "LED",
+          "prefix": "D",
+          "defaultValue": "LED_RED",
+          "spiceTemplate": "D{id} {n1} {n2} {model}",
+          "model": ".model LED_RED D(Is=1e-20 N=1.8 Rs=5 BV=5 IBV=10u Cjo=10p)",
+          "pins": [
+            { "name": "anode", "x": -20, "y": 0 },
+            { "name": "cathode", "x": 20, "y": 0 }
+          ],
+          "symbol": "led"
+        }
+      ]
+    },
+    {
+      "name": "Transistors",
+      "icon": "Q",
+      "components": [
+        {
+          "type": "npn",
+          "name": "NPN BJT",
+          "prefix": "Q",
+          "defaultValue": "2N2222",
+          "spiceTemplate": "Q{id} {c} {b} {e} {model}",
+          "model": ".model 2N2222 NPN(Is=14.34f Xti=3 Eg=1.11 Vaf=74.03 Bf=255.9 Ne=1.307 Ise=14.34f Ikf=.2847 Xtb=1.5 Br=6.092 Nc=2 Isc=0 Ikr=0 Rc=1 Cjc=7.306p Mjc=.3416 Vjc=.75 Fc=.5 Cje=22.01p Mje=.377 Vje=.75 Tr=46.91n Tf=411.1p Itf=.6 Vtf=1.7 Xtf=3 Rb=10)",
+          "pins": [
+            { "name": "collector", "x": 20, "y": -20 },
+            { "name": "base", "x": -30, "y": 0 },
+            { "name": "emitter", "x": 20, "y": 20 }
+          ],
+          "symbol": "npn"
+        },
+        {
+          "type": "pnp",
+          "name": "PNP BJT",
+          "prefix": "Q",
+          "defaultValue": "2N2907",
+          "spiceTemplate": "Q{id} {c} {b} {e} {model}",
+          "model": ".model 2N2907 PNP(Is=6.506f Xti=3 Eg=1.11 Vaf=115.7 Bf=231.7 Ne=1.829 Ise=6.506f Ikf=.9617 Xtb=1.5 Br=3.563 Nc=2 Isc=0 Ikr=0 Rc=1.5 Cjc=14.76p Mjc=.5383 Vjc=.75 Fc=.5 Cje=19.82p Mje=.3357 Vje=.75 Tr=111.3n Tf=603.7p Itf=1.7 Vtf=5 Xtf=13 Rb=10)",
+          "pins": [
+            { "name": "collector", "x": 20, "y": -20 },
+            { "name": "base", "x": -30, "y": 0 },
+            { "name": "emitter", "x": 20, "y": 20 }
+          ],
+          "symbol": "pnp"
+        },
+        {
+          "type": "nmos",
+          "name": "N-MOSFET",
+          "prefix": "M",
+          "defaultValue": "2N7000",
+          "spiceTemplate": "M{id} {d} {g} {s} {s} {model}",
+          "model": ".model 2N7000 NMOS(Vto=1.824 Kp=2.536m Lambda=2.7m Rd=1.5 Rs=1.5 Rg=3 Cgdmax=46p Cgdmin=12p Cgs=26p Cjo=45p M=.5 Vj=.7 Pb=.8 Is=10f)",
+          "pins": [
+            { "name": "drain", "x": 20, "y": -20 },
+            { "name": "gate", "x": -30, "y": 0 },
+            { "name": "source", "x": 20, "y": 20 }
+          ],
+          "symbol": "nmos"
+        },
+        {
+          "type": "pmos",
+          "name": "P-MOSFET",
+          "prefix": "M",
+          "defaultValue": "BS250",
+          "spiceTemplate": "M{id} {d} {g} {s} {s} {model}",
+          "model": ".model BS250 PMOS(Vto=-3.2 Kp=0.35m Lambda=4m Rd=3 Rs=3 Rg=3 Cgdmax=37p Cgdmin=12p Cgs=29p Cjo=55p M=.5 Vj=.7 Pb=.8 Is=10f)",
+          "pins": [
+            { "name": "drain", "x": 20, "y": -20 },
+            { "name": "gate", "x": -30, "y": 0 },
+            { "name": "source", "x": 20, "y": 20 }
+          ],
+          "symbol": "pmos"
+        }
+      ]
+    },
+    {
+      "name": "Logic",
+      "icon": "⊞",
+      "components": [
+        {
+          "type": "and_gate",
+          "name": "AND Gate",
+          "prefix": "X",
+          "defaultValue": "",
+          "spiceTemplate": "X{id} {a} {b} {out} AND_GATE",
+          "model": ".subckt AND_GATE a b out\n.ends AND_GATE",
+          "pins": [
+            { "name": "A", "x": -30, "y": -10 },
+            { "name": "B", "x": -30, "y": 10 },
+            { "name": "Y", "x": 30, "y": 0 }
+          ],
+          "symbol": "and_gate"
+        },
+        {
+          "type": "or_gate",
+          "name": "OR Gate",
+          "prefix": "X",
+          "defaultValue": "",
+          "spiceTemplate": "X{id} {a} {b} {out} OR_GATE",
+          "model": ".subckt OR_GATE a b out\n.ends OR_GATE",
+          "pins": [
+            { "name": "A", "x": -30, "y": -10 },
+            { "name": "B", "x": -30, "y": 10 },
+            { "name": "Y", "x": 30, "y": 0 }
+          ],
+          "symbol": "or_gate"
+        },
+        {
+          "type": "not_gate",
+          "name": "NOT Gate",
+          "prefix": "X",
+          "defaultValue": "",
+          "spiceTemplate": "X{id} {a} {out} NOT_GATE",
+          "model": ".subckt NOT_GATE a out\n.ends NOT_GATE",
+          "pins": [
+            { "name": "A", "x": -30, "y": 0 },
+            { "name": "Y", "x": 30, "y": 0 }
+          ],
+          "symbol": "not_gate"
+        },
+        {
+          "type": "nand_gate",
+          "name": "NAND Gate",
+          "prefix": "X",
+          "defaultValue": "",
+          "spiceTemplate": "X{id} {a} {b} {out} NAND_GATE",
+          "model": ".subckt NAND_GATE a b out\n.ends NAND_GATE",
+          "pins": [
+            { "name": "A", "x": -30, "y": -10 },
+            { "name": "B", "x": -30, "y": 10 },
+            { "name": "Y", "x": 30, "y": 0 }
+          ],
+          "symbol": "nand_gate"
+        },
+        {
+          "type": "nor_gate",
+          "name": "NOR Gate",
+          "prefix": "X",
+          "defaultValue": "",
+          "spiceTemplate": "X{id} {a} {b} {out} NOR_GATE",
+          "model": ".subckt NOR_GATE a b out\n.ends NOR_GATE",
+          "pins": [
+            { "name": "A", "x": -30, "y": -10 },
+            { "name": "B", "x": -30, "y": 10 },
+            { "name": "Y", "x": 30, "y": 0 }
+          ],
+          "symbol": "nor_gate"
+        },
+        {
+          "type": "xor_gate",
+          "name": "XOR Gate",
+          "prefix": "X",
+          "defaultValue": "",
+          "spiceTemplate": "X{id} {a} {b} {out} XOR_GATE",
+          "model": ".subckt XOR_GATE a b out\n.ends XOR_GATE",
+          "pins": [
+            { "name": "A", "x": -30, "y": -10 },
+            { "name": "B", "x": -30, "y": 10 },
+            { "name": "Y", "x": 30, "y": 0 }
+          ],
+          "symbol": "xor_gate"
+        }
+      ]
+    },
+    {
+      "name": "ICs",
+      "icon": "IC",
+      "components": [
+        {
+          "type": "555_timer",
+          "name": "555 Timer",
+          "prefix": "X",
+          "defaultValue": "",
+          "spiceTemplate": "X{id} {trig} {thr} {dis} {ctrl} {out} {reset} {vcc} {gnd} NE555",
+          "model": ".subckt NE555 TRIG THR DIS CTRL OUT RESET VCC GND\n.ends NE555",
+          "pins": [
+            { "name": "TRIG", "x": -40, "y": -20 },
+            { "name": "THR", "x": -40, "y": 0 },
+            { "name": "DIS", "x": -40, "y": 20 },
+            { "name": "CTRL", "x": 40, "y": -20 },
+            { "name": "OUT", "x": 40, "y": 0 },
+            { "name": "RESET", "x": 40, "y": 20 },
+            { "name": "VCC", "x": 0, "y": -40 },
+            { "name": "GND", "x": 0, "y": 40 }
+          ],
+          "symbol": "ic8"
+        },
+        {
+          "type": "lm741",
+          "name": "LM741 Op-Amp",
+          "prefix": "X",
+          "defaultValue": "",
+          "spiceTemplate": "X{id} {inp} {inn} {vcc} {vee} {out} LM741",
+          "model": ".subckt LM741 inp inn vcc vee out\n.ends LM741",
+          "pins": [
+            { "name": "IN+", "x": -40, "y": -15 },
+            { "name": "IN-", "x": -40, "y": 15 },
+            { "name": "V+", "x": 0, "y": -30 },
+            { "name": "V-", "x": 0, "y": 30 },
+            { "name": "OUT", "x": 40, "y": 0 }
+          ],
+          "symbol": "opamp"
+        },
+        {
+          "type": "lm358",
+          "name": "LM358 Op-Amp",
+          "prefix": "X",
+          "defaultValue": "",
+          "spiceTemplate": "X{id} {inp} {inn} {vcc} {gnd} {out} LM358",
+          "model": ".subckt LM358 inp inn vcc gnd out\n.ends LM358",
+          "pins": [
+            { "name": "IN+", "x": -40, "y": -15 },
+            { "name": "IN-", "x": -40, "y": 15 },
+            { "name": "V+", "x": 0, "y": -30 },
+            { "name": "GND", "x": 0, "y": 30 },
+            { "name": "OUT", "x": 40, "y": 0 }
+          ],
+          "symbol": "opamp"
+        }
+      ]
+    },
+    {
+      "name": "MCU",
+      "icon": "µC",
+      "components": [
+        {
+          "type": "arduino_uno",
+          "name": "Arduino Uno",
+          "prefix": "MCU",
+          "defaultValue": "",
+          "spiceTemplate": "",
+          "pins": [
+            { "name": "D0", "x": -50, "y": -40 },
+            { "name": "D1", "x": -50, "y": -30 },
+            { "name": "D2", "x": -50, "y": -20 },
+            { "name": "D3", "x": -50, "y": -10 },
+            { "name": "D4", "x": -50, "y": 0 },
+            { "name": "D5", "x": -50, "y": 10 },
+            { "name": "D6", "x": -50, "y": 20 },
+            { "name": "D7", "x": -50, "y": 30 },
+            { "name": "D8", "x": 50, "y": -40 },
+            { "name": "D9", "x": 50, "y": -30 },
+            { "name": "D10", "x": 50, "y": -20 },
+            { "name": "D11", "x": 50, "y": -10 },
+            { "name": "D12", "x": 50, "y": 0 },
+            { "name": "D13", "x": 50, "y": 10 },
+            { "name": "5V", "x": 50, "y": 20 },
+            { "name": "GND", "x": 50, "y": 30 },
+            { "name": "A0", "x": -50, "y": 40 },
+            { "name": "A1", "x": -50, "y": 50 }
+          ],
+          "symbol": "arduino_uno"
+        }
+      ]
+    }
+  ]
+}

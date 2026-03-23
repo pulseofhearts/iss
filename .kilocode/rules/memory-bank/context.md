@@ -1,87 +1,80 @@
-# Active Context: Next.js Starter Template
+# Active Context: CircuitLab - Web Circuit Simulator
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**Project Status**: ✅ Build successful, fully functional
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+CircuitLab is a complete modern web-based electronics circuit simulator targeting schools. It runs 100% in the browser with no backend required.
 
 ## Recently Completed
 
-- [x] Base Next.js 16 setup with App Router
-- [x] TypeScript configuration with strict mode
-- [x] Tailwind CSS 4 integration
-- [x] ESLint configuration
-- [x] Memory bank documentation
-- [x] Recipe system for common features
+- [x] Full project setup: Next.js 16 with static export, Tailwind CSS v4, Zustand
+- [x] Component definitions data (`src/data/components.json`) with 20+ component types
+- [x] Zustand schematic store with undo/redo, component/wire management
+- [x] Zustand simulation store with mode switching, result tracking
+- [x] Netlist generator (`src/engine/netlist.js`) — Union-Find node assignment, full SPICE .cir output
+- [x] SPICE simulation engine (`src/engine/spice.js`) — ngspice-wasm loader + local fallback solver
+- [x] AVR simulation engine (`src/engine/avr.js`) — avr8js wrapper for Arduino
+- [x] Schematic canvas (`src/components/Canvas/SchematicCanvas.js`) — HTML5 Canvas with drag, wire, zoom/pan
+- [x] Component symbol drawing (`src/components/Canvas/symbols.js`) — 20+ symbol renderers
+- [x] Component library panel with search and drag-to-canvas
+- [x] Properties panel for selected component editing
+- [x] Waveform viewer with multi-channel display, zoom, pan, cursor
+- [x] Serial monitor for Arduino output
+- [x] Netlist viewer with copy functionality
+- [x] Instruments panel (voltmeter, oscilloscope probe, Arduino upload)
+- [x] Main page layout with collapsible panels, resizable bottom panel
+- [x] Keyboard shortcuts (R, Delete, Ctrl+Z/Y, Space, Ctrl+S/O, ?, Escape)
+- [x] Sample schematics: RC circuit, LED+resistor, Arduino blink
+- [x] README with full documentation
+- [x] Static export build verified
 
 ## Current Structure
 
-| File/Directory | Purpose | Status |
-|----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
-| `.kilocode/` | AI context & recipes | ✅ Ready |
-
-## Current Focus
-
-The template is ready. Next steps depend on user requirements:
-
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
-
-## Quick Start Guide
-
-### To add a new page:
-
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
+```
+src/
+  app/
+    layout.js           Root layout (dark theme)
+    page.js             Main simulator page
+    globals.css         Tailwind CSS styles
+  components/
+    Canvas/
+      SchematicCanvas.js    Canvas-based schematic editor
+      symbols.js            Component symbol drawing functions
+    Library/
+      LibraryPanel.js       Component browser sidebar
+    Simulation/
+      PropertiesPanel.js    Component property editor
+      WaveformViewer.js     Waveform display
+      SerialMonitor.js      Arduino serial output
+      NetlistViewer.js      SPICE netlist display
+    Instruments/
+      InstrumentPanel.js    Voltmeter, oscilloscope, signal gen
+  engine/
+    netlist.js          Schematic JSON → SPICE netlist
+    spice.js            ngspice-wasm + local solver
+    avr.js              avr8js Arduino wrapper
+  data/
+    components.json     Component definitions, SPICE models
+    samples/            Sample schematic JSONs
+  store/
+    schematic.js        Zustand schematic state
+    simulation.js       Zustand simulation state
+public/
+  examples/             Downloadable sample schematics
 ```
 
-### To add components:
+## Technical Notes
 
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
-```
-
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
+- Next.js 16 uses Turbopack by default; must use `--webpack` flag for webpack fallback config
+- `jsconfig.json` provides `@/*` path alias (replaces removed `tsconfig.json`)
+- All canvas/simulation code uses `'use client'` directive
+- HTML5 Canvas used instead of react-konva (no SSR issues with canvas)
+- ngspice-wasm loaded dynamically; falls back to local solver for basic circuits
+- Static export mode via `output: 'export'` in `next.config.mjs`
 
 ## Session History
 
 | Date | Changes |
 |------|---------|
-| Initial | Template created with base setup |
+| 2026-03-23 | Built complete CircuitLab simulator from template |
